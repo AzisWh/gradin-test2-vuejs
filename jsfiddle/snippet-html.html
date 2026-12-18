@@ -1,0 +1,85 @@
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<div id="app" v-cloak>
+  <nav>
+    <div class="container">
+      <span v-if="loggedInUser" class="nav-status" role="status" aria-live="polite">
+        Login berhasil: {{ loggedInUser }}
+      </span>
+      <button
+        ref="loginTriggerRef"
+        type="button"
+        class="nav-login-btn"
+        @click="openModal"
+      >
+        Login
+      </button>
+    </div>
+  </nav>
+
+  <transition name="modal">
+    <div
+      v-if="isOpen"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      @click.self="closeModal"
+    >
+      <div class="modal-box">
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Tutup modal"
+          @click="closeModal"
+        >
+          &times;
+        </button>
+
+        <h2 id="modalTitle" class="modal-title">Login</h2>
+
+        <p v-if="errorMessage" class="form-error" role="alert">
+          {{ errorMessage }}
+        </p>
+
+        <form @submit.prevent="handleSubmit">
+          <div class="form-control">
+            <label for="email">Email</label>
+            <input
+              ref="emailInputRef"
+              v-model="email"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="test@gmail.com"
+              class="form-input"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-control">
+            <label for="password">Password</label>
+            <input
+              v-model="password"
+              type="password"
+              id="password"
+              name="password"
+              placeholder="test@gmail.com"
+              class="form-input"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" @click="closeModal">
+              Batal
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Masuk
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </transition>
+</div>
